@@ -114,6 +114,13 @@
     if (e.key === 'Escape') document.getElementById('photoOverlay').style.display = 'none';
   });
 </script>
+<!-- Инициализация VK Mini Apps -->
+<script src="https://unpkg.com"></script>
+<script>
+  if (window.vkBridge) {
+    vkBridge.send('VKWebAppInit');
+  }
+</script>
 
 </body>
 </html>
