@@ -425,7 +425,6 @@ body.view-control-buttons .viewControlButton {
   background: rgba(26, 31, 40, 0.96);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 14px;
-}
 padding: 24px 28px 22px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
   overflow-y: auto;
@@ -709,4 +708,28 @@ padding: 24px 28px 22px;
     bottom: 52px;
     padding: 8px 11px;
   }
+}
+.mobile #titleBar,
+.mobile #fullscreenToggle,
+.mobile #autorotateToggle,
+.mobile #sceneListToggle {
+  top: env(safe-area-inset-top, 0px);
+}
+.mobile #autorotateToggle {
+  right: 95px;
+}
+.mobile.fullscreen-enabled #autorotateToggle {
+  right: 145px;
+}
+.mobile.fullscreen-enabled #fullscreenToggle {
+  right: 95px;
+}
+.mobile #titleBar {
+  right: 145px;
+}
+.mobile.fullscreen-enabled #titleBar {
+  right: 195px;
+}
+.mobile #sceneList {
+  padding-top: calc(50px + env(safe-area-inset-top, 0px));
 }

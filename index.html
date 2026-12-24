@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>дом-музей им. В.И. Ленина</title>
+<title>Дом-музей В.И. Ленина в Уфе</title>
 <meta charset="utf-8">
 <meta name="viewport" content="target-densitydpi=device-dpi, width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, minimal-ui" />
 <style> @-ms-viewport { width: device-width; } </style>
@@ -16,31 +16,31 @@
   <ul class="scenes">
     
       <a href="javascript:void(0)" class="scene" data-id="0-">
-        <li class="text">прихожая</li>
+        <li class="text">Прихожая</li>
       </a>
     
       <a href="javascript:void(0)" class="scene" data-id="1-">
-        <li class="text">портал</li>
+        <li class="text">Портал</li>
       </a>
     
       <a href="javascript:void(0)" class="scene" data-id="2--">
-        <li class="text">центральный зал</li>
+        <li class="text">Центральный выставочный зал</li>
       </a>
     
       <a href="javascript:void(0)" class="scene" data-id="3--">
-        <li class="text">боковой зал</li>
+        <li class="text">Боковая комната</li>
       </a>
     
       <a href="javascript:void(0)" class="scene" data-id="4--">
-        <li class="text">мезонин-начало</li>
+        <li class="text">Мезонин (начало)</li>
       </a>
     
       <a href="javascript:void(0)" class="scene" data-id="5--">
-        <li class="text">мезонин-середина</li>
+        <li class="text">Мезонин (середина)</li>
       </a>
     
       <a href="javascript:void(0)" class="scene" data-id="6--">
-        <li class="text">мезонин-конец</li>
+        <li class="text">Мезонин (конец)</li>
       </a>
     
   </ul>
@@ -84,45 +84,16 @@
   <img class="icon" src="img/minus.png">
 </a>
 
-<!-- Модальное окно просмотра экспонатов -->
-<div id="exhibitModal" class="exhibit-modal" aria-hidden="true">
-  <div class="exhibit-backdrop"></div>
-  <div class="exhibit-dialog" role="dialog" aria-modal="true">
-    <button type="button" class="exhibit-close" id="exhibitClose" aria-label="Закрыть">&times;</button>
-
-    <div class="exhibit-stage">
-      <button type="button" class="exhibit-nav exhibit-prev" id="exhibitPrev" aria-label="Предыдущее фото">&#10094;</button>
-      <div class="exhibit-image-wrap">
-        <img id="exhibitImage" src="" alt="Экспонат">
-        <div id="exhibitLoader" class="exhibit-loader">Загрузка...</div>
-      </div>
-      <button type="button" class="exhibit-nav exhibit-next" id="exhibitNext" aria-label="Следующее фото">&#10095;</button>
-    </div>
-
-    <div id="exhibitCounter" class="exhibit-counter"></div>
-
-    <div id="exhibitCaption" class="exhibit-caption">
-      <h2 id="exhibitTitle" class="exhibit-title"></h2>
-      <div id="exhibitDesc" class="exhibit-desc"></div>
-    </div>
-  </div>
-</div>
-
-<!-- Плавающий плеер патефона (без размытия фона) -->
-<div id="gramophonePlayer" class="gramophone-player" aria-hidden="true">
-  <button type="button" class="gramophone-play-btn" id="gramophoneToggle" aria-label="Пауза или воспроизведение">&#10074;&#10074;</button>
-  <div class="gramophone-info">
-    <div class="gramophone-title">Портрет Ильича</div>
-    <div class="gramophone-subtitle">Музыка Д. Львова-Компанейца, слова З. Петровой</div>
-  </div>
-  <button type="button" class="gramophone-close-btn" id="gramophoneClose" aria-label="Остановить и закрыть">&times;</button>
-</div>
-
-<script src="vendor/screenfull.min.js"></script>
-<script src="vendor/bowser.min.js"></script>
-<script src="vendor/marzipano.js"></script>
+<script src="vendor/screenfull.min.js" ></script>
+<script src="vendor/bowser.min.js" ></script>
+<script src="vendor/marzipano.js" ></script>
 
 <script src="data.js"></script>
+<script>
+  document.write('<script src="https://cdn.' + 'jsdelivr.net/npm/@vkontakte/vk-bridge/dist/browser.min.js"><\/script>');
+</script>
+
+
 <script src="index.js"></script>
 
 </body>

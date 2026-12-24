@@ -2,6 +2,10 @@
 
 (function() {
   var Marzipano = window.Marzipano;
+  if (window.vkBridge) {
+    window.vkBridge.send('VKWebAppInit').catch(function() {});
+  }
+
   var bowser = window.bowser;
   var screenfull = window.screenfull;
   var data = window.APP_DATA;
@@ -59,11 +63,12 @@
     '6--': 'Mezzanine - End'
   };
 
-  var HOVER_LABELS = {
+    var HOVER_LABELS = {
     'portreti': 'Завести патефон',
-    'Interpretive Flipbook (left)': 'Листаемый стенд (левый)',
-    'Interpretive Flipbook (right)': 'Листаемый стенд (правый)'
+    '1 Lpage': 'Листаемый стенд (левый)',
+    '1 Rpage': 'Листаемый стенд (правый)'
   };
+
 
   var EXHIBIT_DATA = {
     'Entrance Hall': {
@@ -642,21 +647,24 @@ function renderSlide(index) {
     if (e.key === 'ArrowLeft' && currentIndex > 0) renderSlide(currentIndex - 1);
     if (e.key === 'ArrowRight' && currentIndex < currentGallery.length - 1) renderSlide(currentIndex + 1);
   });
-  function handleExhibitClick(sceneId, hotspot) {
+    function handleExhibitClick(sceneId, hotspot) {
     var rawTitle = stripHtml(hotspot.title);
     var rawText = stripHtml(hotspot.text);
 
-    if (rawTitle === 'portreti') {
+    var hasValidTitle = rawTitle && rawTitle !== 'Title' && !/[а-яА-ЯёЁ]/.test(rawTitle);
+    var keyName = hasValidTitle ? rawTitle : rawText;
+
+    if (keyName === 'portreti') {
       openGramophone();
       return;
     }
 
     if (sceneId === '1-') {
-      if (rawTitle.indexOf('left') !== -1) {
+      if (keyName.indexOf('Lpage') !== -1 || keyName.indexOf('left') !== -1) {
         openModalWithItems(buildPortalFlipbook('left'));
         return;
       }
-      if (rawTitle.indexOf('right') !== -1) {
+      if (keyName.indexOf('Rpage') !== -1 || keyName.indexOf('right') !== -1) {
         openModalWithItems(buildPortalFlipbook('right'));
         return;
       }
@@ -664,7 +672,7 @@ function renderSlide(index) {
 
     var folderName = SCENE_FOLDERS[sceneId] || '';
     var folderDict = EXHIBIT_DATA[folderName] || {};
-    var seriesMatch = rawTitle.match(/^(.*)\((\d+)\)$/);
+    var seriesMatch = keyName.match(/^(.*)\((\d+)\)$/);
 
     if (seriesMatch) {
       var baseName = seriesMatch[1];
@@ -701,16 +709,17 @@ function renderSlide(index) {
       return;
     }
 
-    var singleEntry = folderDict[rawTitle];
+    var singleEntry = folderDict[keyName];
     var fallbackTitle = (rawTitle && rawTitle !== 'Title') ? rawTitle : '';
     var fallbackDesc = rawText || '';
 
     openModalWithItems([{
-      basePath: 'media/' + folderName + '/' + rawTitle,
+      basePath: 'media/' + folderName + '/' + keyName,
       title: singleEntry ? singleEntry.title : fallbackTitle,
       desc: singleEntry ? singleEntry.desc : fallbackDesc
     }]);
   }
+
   var scenes = data.scenes.map(function(sceneData) {
     var urlPrefix = "tiles";
     var source = Marzipano.ImageUrlSource.fromString(
@@ -920,13 +929,18 @@ function renderSlide(index) {
 
     header.appendChild(iconWrapper);
 
-    var cleanTitle = stripHtml(hotspot.title);
+        var cleanTitle = stripHtml(hotspot.title);
+    var cleanText = stripHtml(hotspot.text);
+    var hasValidTitle = cleanTitle && cleanTitle !== 'Title' && !/[а-яА-ЯёЁ]/.test(cleanTitle);
+    var keyName = hasValidTitle ? cleanTitle : cleanText;
+
     var folderName = SCENE_FOLDERS[sceneId] || '';
-    var dictEntry = (EXHIBIT_DATA[folderName] || {})[cleanTitle];
-    var hoverText = HOVER_LABELS[cleanTitle]
+    var dictEntry = (EXHIBIT_DATA[folderName] || {})[keyName];
+    var hoverText = HOVER_LABELS[keyName]
       || (dictEntry && dictEntry.title)
       || (dictEntry && dictEntry.desc && dictEntry.desc.split('\n')[0])
-      || '';
+      || (/[а-яА-ЯёЁ]/.test(cleanTitle) ? cleanTitle : '');
+
 
     if (hoverText) {
       var tooltip = document.createElement('div');
