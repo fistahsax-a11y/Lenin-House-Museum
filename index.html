@@ -23,12 +23,12 @@
         <li class="text">портал</li>
       </a>
     
-      <a href="javascript:void(0)" class="scene" data-id="2---">
-        <li class="text">центральный выставочный зал</li>
+      <a href="javascript:void(0)" class="scene" data-id="2--">
+        <li class="text">центральный зал</li>
       </a>
     
       <a href="javascript:void(0)" class="scene" data-id="3--">
-        <li class="text">боковая комната</li>
+        <li class="text">боковой зал</li>
       </a>
     
       <a href="javascript:void(0)" class="scene" data-id="4--">
@@ -84,47 +84,46 @@
   <img class="icon" src="img/minus.png">
 </a>
 
-<script src="vendor/screenfull.min.js" ></script>
-<script src="vendor/bowser.min.js" ></script>
-<script src="vendor/marzipano.js" ></script>
+<!-- Модальное окно просмотра экспонатов -->
+<div id="exhibitModal" class="exhibit-modal" aria-hidden="true">
+  <div class="exhibit-backdrop"></div>
+  <div class="exhibit-dialog" role="dialog" aria-modal="true">
+    <button type="button" class="exhibit-close" id="exhibitClose" aria-label="Закрыть">&times;</button>
+
+    <div class="exhibit-stage">
+      <button type="button" class="exhibit-nav exhibit-prev" id="exhibitPrev" aria-label="Предыдущее фото">&#10094;</button>
+      <div class="exhibit-image-wrap">
+        <img id="exhibitImage" src="" alt="Экспонат">
+        <div id="exhibitLoader" class="exhibit-loader">Загрузка...</div>
+      </div>
+      <button type="button" class="exhibit-nav exhibit-next" id="exhibitNext" aria-label="Следующее фото">&#10095;</button>
+    </div>
+
+    <div id="exhibitCounter" class="exhibit-counter"></div>
+
+    <div id="exhibitCaption" class="exhibit-caption">
+      <h2 id="exhibitTitle" class="exhibit-title"></h2>
+      <div id="exhibitDesc" class="exhibit-desc"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Плавающий плеер патефона (без размытия фона) -->
+<div id="gramophonePlayer" class="gramophone-player" aria-hidden="true">
+  <button type="button" class="gramophone-play-btn" id="gramophoneToggle" aria-label="Пауза или воспроизведение">&#10074;&#10074;</button>
+  <div class="gramophone-info">
+    <div class="gramophone-title">Портрет Ильича</div>
+    <div class="gramophone-subtitle">Музыка Д. Львова-Компанейца, слова З. Петровой</div>
+  </div>
+  <button type="button" class="gramophone-close-btn" id="gramophoneClose" aria-label="Остановить и закрыть">&times;</button>
+</div>
+
+<script src="vendor/screenfull.min.js"></script>
+<script src="vendor/bowser.min.js"></script>
+<script src="vendor/marzipano.js"></script>
 
 <script src="data.js"></script>
 <script src="index.js"></script>
-<!-- Модальное окно для фото на размытом фоне -->
-<div id="photoOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.65); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); z-index:9999; align-items:center; justify-content:center; flex-direction:column; padding:20px; box-sizing:border-box;">
-  <button id="photoClose" style="position:absolute; top:20px; right:25px; background:rgba(255,255,255,0.2); border:none; color:#fff; font-size:32px; width:44px; height:44px; border-radius:50%; cursor:pointer; line-height:1;">&times;</button>
-  <img id="photoImg" src="" style="max-width:90%; max-height:80vh; border-radius:8px; box-shadow:0 10px 30px rgba(0,0,0,0.6); object-fit:contain;">
-  <div id="photoCaption" style="color:#fff; margin-top:15px; font-family:sans-serif; font-size:18px; text-align:center;"></div>
-</div>
-
-<script>
-  window.openExhibitPhoto = function(src, caption) {
-    var overlay = document.getElementById('photoOverlay');
-    document.getElementById('photoImg').src = src;
-    document.getElementById('photoCaption').textContent = caption || '';
-    overlay.style.display = 'flex';
-  };
-  document.getElementById('photoClose').onclick = function() {
-    document.getElementById('photoOverlay').style.display = 'none';
-  };
-  document.getElementById('photoOverlay').onclick = function(e) {
-    if (e.target === this) this.style.display = 'none';
-  };
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') document.getElementById('photoOverlay').style.display = 'none';
-  });
-</script>
-<!-- Инициализация VK Mini Apps -->
-<script>
-  var s = document.createElement('script');
-  s.src = 'https://unpkg.com/' + '@vkontakte/vk-bridge/dist/browser.min.js';
-  s.onload = function() {
-    if (window.vkBridge) {
-      vkBridge.send('VKWebAppInit');
-    }
-  };
-  document.body.appendChild(s);
-</script>
 
 </body>
 </html>
