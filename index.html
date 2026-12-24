@@ -85,6 +85,34 @@
 </a>
 
 <script src="vendor/screenfull.min.js" ></script>
+<div id="gramophonePlayer" class="gramophone-player" aria-hidden="true">
+  <button id="gramophoneToggle" class="gramophone-play-btn" type="button" aria-label="Пауза / Воспроизвести">&#10074;&#10074;</button>
+  <div class="gramophone-info">
+    <div class="gramophone-title">Патефон (архивная запись)</div>
+    <div class="gramophone-subtitle">Звучит граммофонная пластинка начала XX века</div>
+  </div>
+  <button id="gramophoneClose" class="gramophone-close-btn" type="button" aria-label="Закрыть">&times;</button>
+</div>
+
+<div id="exhibitModal" class="exhibit-modal" aria-hidden="true">
+  <div class="exhibit-backdrop"></div>
+  <div class="exhibit-dialog" role="dialog" aria-modal="true">
+    <button id="exhibitClose" class="exhibit-close" type="button" aria-label="Закрыть">&times;</button>
+    <div class="exhibit-media">
+      <div id="exhibitLoader" class="exhibit-loader">Загрузка...</div>
+      <img id="exhibitImage" src="" alt="Экспонат">
+      <button id="exhibitPrev" class="exhibit-nav exhibit-nav-prev" type="button" aria-label="Предыдущее фото">&#10094;</button>
+      <button id="exhibitNext" class="exhibit-nav exhibit-nav-next" type="button" aria-label="Следующее фото">&#10095;</button>
+      <div id="exhibitCounter" class="exhibit-counter"></div>
+    </div>
+    <div id="exhibitCaption" class="exhibit-caption">
+      <h2 id="exhibitTitle" class="exhibit-title"></h2>
+      <p id="exhibitDesc" class="exhibit-desc"></p>
+    </div>
+  </div>
+</div>
+
+
 <script src="vendor/bowser.min.js" ></script>
 <script src="vendor/marzipano.js" ></script>
 
