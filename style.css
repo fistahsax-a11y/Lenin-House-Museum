@@ -228,7 +228,8 @@ body.single-scene #sceneList, body.single-scene #sceneListToggle {
 .mobile .link-hotspot {
   width: 70px;
   height: 70px;
-  top: 19px;
+  margin-left: -35px;
+  margin-top: -35px;
 }
 
 .link-hotspot-icon {
@@ -277,8 +278,8 @@ body.single-scene #sceneList, body.single-scene #sceneListToggle {
 .info-hotspot {
   line-height: 1.2em;
   opacity: 0.92;
-  -webkit-transition: opacity 0.2s, transform 0.2s;
-  transition: opacity 0.2s, transform 0.2s;
+  -webkit-transition: opacity 0.2s;
+  transition: opacity 0.2s;
   cursor: pointer;
 }
 
@@ -307,7 +308,15 @@ body.single-scene #sceneList, body.single-scene #sceneListToggle {
   height: 50px;
   border-radius: 25px;
 }
+.info-hotspot {
+  margin-left: -20px;
+  margin-top: -20px;
+}
 
+.mobile .info-hotspot {
+  margin-left: -25px;
+  margin-top: -25px;
+}
 .info-hotspot .info-hotspot-icon-wrapper, .info-hotspot .info-hotspot-icon {
   width: 40px;
   height: 40px;
