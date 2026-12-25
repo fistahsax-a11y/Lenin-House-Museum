@@ -875,3 +875,81 @@ padding: 24px 28px 22px;
     object-fit: contain;
   }
 }
+/* Стрелки по бокам фотографии */
+
+.exhibit-dialog {
+  width: max-content;
+  max-width: 96vw;
+  padding-top: 54px;
+}
+
+.exhibit-media {
+  display: flex !important;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: max-content !important;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0 !important;
+}
+
+.exhibit-image-wrap {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.exhibit-media #exhibitImage {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+}
+
+.exhibit-media .exhibit-nav {
+  position: static !important;
+  transform: none !important;
+  margin: 0 !important;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+}
+
+.exhibit-media .exhibit-nav:hover {
+  transform: none !important;
+}
+
+.exhibit-media .exhibit-prev,
+.exhibit-media .exhibit-next {
+  left: auto !important;
+  right: auto !important;
+}
+
+@media (max-width: 640px) {
+  .exhibit-dialog {
+    max-width: 100%;
+    padding: 48px 6px 16px;
+  }
+
+  .exhibit-media {
+    gap: 10px;
+  }
+
+  .exhibit-media .exhibit-nav {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+
+  .exhibit-media #exhibitImage {
+    max-height: 72vh;
+  }
+}

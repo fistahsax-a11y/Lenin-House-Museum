@@ -97,13 +97,26 @@
   <div class="exhibit-backdrop"></div>
   <div class="exhibit-dialog" role="dialog" aria-modal="true">
     <button id="exhibitClose" class="exhibit-close" type="button" aria-label="Закрыть">&times;</button>
-    <div class="exhibit-media">
-      <div id="exhibitLoader" class="exhibit-loader">Загрузка...</div>
-      <img id="exhibitImage" src="" alt="Экспонат">
-      <button id="exhibitPrev" class="exhibit-nav exhibit-prev" type="button" aria-label="Предыдущее фото">&#10094;</button>
-      <button id="exhibitNext" class="exhibit-nav exhibit-next" type="button" aria-label="Следующее фото">&#10095;</button>
-      <div id="exhibitCounter" class="exhibit-counter"></div>
-    </div>
+<div class="exhibit-media">
+
+  <button id="exhibitPrev"
+          class="exhibit-nav exhibit-prev"
+          type="button"
+          aria-label="Предыдущее фото">&#10094;</button>
+
+  <div class="exhibit-image-wrap">
+    <div id="exhibitLoader" class="exhibit-loader">Загрузка...</div>
+    <img id="exhibitImage" src="" alt="Экспонат">
+  </div>
+
+  <button id="exhibitNext"
+          class="exhibit-nav exhibit-next"
+          type="button"
+          aria-label="Следующее фото">&#10095;</button>
+
+</div>
+
+<div id="exhibitCounter" class="exhibit-counter"></div>
     <div id="exhibitCaption" class="exhibit-caption">
       <h2 id="exhibitTitle" class="exhibit-title"></h2>
       <p id="exhibitDesc" class="exhibit-desc"></p>
