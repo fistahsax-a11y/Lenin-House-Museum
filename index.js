@@ -634,6 +634,7 @@ function renderSlide(index) {
   function openModalWithItems(items) {
     if (!modal || !items.length) return;
     currentGallery = items;
+modal.classList.remove('text-only');
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     renderSlide(0);
@@ -666,10 +667,46 @@ function renderSlide(index) {
     if (e.key === 'ArrowLeft' && currentIndex > 0) renderSlide(currentIndex - 1);
     if (e.key === 'ArrowRight' && currentIndex < currentGallery.length - 1) renderSlide(currentIndex + 1);
   });
-    function handleExhibitClick(sceneId, hotspot) {
-    var rawTitle = stripHtml(hotspot.title);
-    var rawText = stripHtml(hotspot.text);
+    function openGuideText(title, text) {
+  if (!modal) return;
 
+  loadToken++;
+  currentGallery = [];
+  currentIndex = 0;
+
+  if (imgEl) {
+    imgEl.src = '';
+    imgEl.style.opacity = '1';
+  }
+
+  if (loaderEl) loaderEl.classList.remove('visible');
+  if (prevBtn) prevBtn.classList.remove('visible');
+  if (nextBtn) nextBtn.classList.remove('visible');
+  if (counterEl) counterEl.classList.remove('visible');
+
+  if (titleEl) titleEl.textContent = title;
+  if (descEl) descEl.textContent = text;
+
+  if (captionEl) {
+    captionEl.classList.add('visible');
+    captionEl.classList.add('align-left');
+  }
+
+  modal.classList.add('text-only');
+  modal.classList.add('open');
+modal.setAttribute('aria-hidden', 'false');
+}
+
+function handleExhibitClick(sceneId, hotspot) {
+  var rawTitle = stripHtml(hotspot.title);
+    var rawText = stripHtml(hotspot.text);
+if (
+  rawTitle === 'Экскурсовод' ||
+  rawTitle === 'Добро пожаловать в дом-музей им. В.И. Ленина!'
+) {
+  openGuideText(rawTitle, rawText);
+  return;
+}
     var hasValidTitle = rawTitle && rawTitle !== 'Title' && !/[а-яА-ЯёЁ]/.test(rawTitle);
     var keyName = hasValidTitle ? rawTitle : rawText;
 

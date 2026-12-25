@@ -742,3 +742,38 @@ padding: 24px 28px 22px;
 .mobile #sceneList {
   padding-top: calc(50px + env(safe-area-inset-top, 0px));
 }
+/* Текстовые карточки экскурсоводов */
+
+.exhibit-modal.text-only .exhibit-media {
+  display: none;
+}
+
+.exhibit-modal.text-only .exhibit-dialog {
+  max-width: 760px;
+  padding: 45px 28px 28px;
+}
+
+.exhibit-modal.text-only .exhibit-caption {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 0;
+}
+
+.exhibit-modal.text-only .exhibit-title {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.exhibit-modal.text-only .exhibit-desc {
+  text-align: left;
+  line-height: 1.7;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+@media (max-width: 640px) {
+  .exhibit-modal.text-only .exhibit-dialog {
+    padding: 48px 16px 20px;
+  }
+}
