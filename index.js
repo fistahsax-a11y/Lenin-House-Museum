@@ -550,232 +550,251 @@ var modal = document.getElementById('exhibitModal');
     return str.replace(/<[^>]*>/g, '').trim();
   }
 
+  // Catalog keys are internal file identifiers, never visitor-facing captions.
+  var imageCache = Object.create(null);
+  var activeRequest = 0;
+  var zoomScale = 1, zoomX = 0, zoomY = 0;
+  var dragging = false, dragX = 0, dragY = 0;
+  var touches = null;
+
   function probeImage(basePath, callback) {
-    var exts = ['.jpg', '.JPG', '.png', '.PNG', '.jpeg', '.JPEG'];
-    var idx = 0;
+    if (Object.prototype.hasOwnProperty.call(imageCache, basePath)) {
+      callback(imageCache[basePath]); return;
+    }
+    var extensions = ['.jpg', '.JPG', '.png', '.PNG', '.jpeg', '.JPEG'];
+    var index = 0;
     function tryNext() {
-      if (idx >= exts.length) {
+      if (index === extensions.length) {
+        imageCache[basePath] = null;
         callback(null);
         return;
       }
-      var url = encodeURI(basePath + exts[idx]);
-      idx++;
-      var probe = new Image();
-      probe.onload = function() {
-        callback(url);
-      };
-      probe.onerror = tryNext;
-      probe.src = url;
+      var url = encodeURI(basePath + extensions[index++]);
+      var test = new Image();
+      test.onload = function() { imageCache[basePath] = url; callback(url); };
+      test.onerror = tryNext;
+      test.src = url;
     }
     tryNext();
   }
 
   function buildPortalFlipbook(side) {
-    var items = [];
-    var total = side === 'left' ? 12 : 10;
+    var items = [], total = side === 'left' ? 12 : 10;
     var suffix = side === 'left' ? 'Lpage' : 'Rpage';
-    var folder = side === 'left'
-      ? 'media/Portal/Interpretive Flipbook(left)/'
-      : 'media/Portal/Interpretive Flipbook(right)/';
+    var folder = 'media/Portal/Interpretive Flipbook(' + side + ')/';
     for (var i = 1; i <= total; i++) {
-      items.push({
-        basePath: folder + i + ' ' + suffix,
-        title: '',
-        desc: ''
-      });
+      items.push({ basePath: folder + i + ' ' + suffix, title: '', desc: '' });
     }
     return items;
   }
-function renderSlide(index) {
-    if (!currentGallery.length) return;
-    currentIndex = index;
-    var item = currentGallery[currentIndex];
-    var token = ++loadToken;
 
-    if (loaderEl) loaderEl.classList.add('visible');
-    if (imgEl) imgEl.style.opacity = '0.35';
-
-    if (prevBtn) {
-      prevBtn.classList.toggle('visible', currentGallery.length > 1 && currentIndex > 0);
-    }
-    if (nextBtn) {
-      nextBtn.classList.toggle('visible', currentGallery.length > 1 && currentIndex < currentGallery.length - 1);
-    }
-    if (counterEl) {
-      if (currentGallery.length > 1) {
-        counterEl.textContent = (currentIndex + 1) + ' / ' + currentGallery.length;
-        counterEl.classList.add('visible');
-      } else {
-        counterEl.classList.remove('visible');
+  function resetZoom() {
+    zoomScale = 1; zoomX = 0; zoomY = 0;
+    if (imgEl) imgEl.style.transform = '';
+  }
+  function applyZoom() {
+    if (imgEl) imgEl.style.transform = 'translate(' + zoomX + 'px,' + zoomY + 'px) scale(' + zoomScale + ')';
+  }
+  function setZoom(next) {
+    zoomScale = Math.max(1, Math.min(6, next));
+    if (zoomScale === 1) { zoomX = 0; zoomY = 0; }
+    applyZoom();
+  }
+  if (imgEl) {
+    imgEl.style.transformOrigin = 'center center';
+    imgEl.style.touchAction = 'none';
+    imgEl.style.cursor = 'grab';
+    imgEl.addEventListener('wheel', function(event) {
+      if (!modal.classList.contains('open') || modal.classList.contains('text-only')) return;
+      event.preventDefault();
+      setZoom(zoomScale * (event.deltaY < 0 ? 1.15 : 1 / 1.15));
+    }, { passive: false });
+    imgEl.addEventListener('pointerdown', function(event) {
+      if (event.pointerType === 'touch' || zoomScale <= 1) return;
+      dragging = true; dragX = event.clientX - zoomX; dragY = event.clientY - zoomY;
+      imgEl.setPointerCapture(event.pointerId);
+    });
+    imgEl.addEventListener('pointermove', function(event) {
+      if (!dragging) return;
+      zoomX = event.clientX - dragX; zoomY = event.clientY - dragY; applyZoom();
+    });
+    imgEl.addEventListener('pointerup', function() { dragging = false; });
+    imgEl.addEventListener('pointercancel', function() { dragging = false; });
+    imgEl.addEventListener('touchstart', function(event) {
+      if (event.touches.length === 2) {
+        var a = event.touches[0], b = event.touches[1];
+        touches = { distance: Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY), scale: zoomScale };
+      } else if (event.touches.length === 1 && zoomScale > 1) {
+        touches = { x: event.touches[0].clientX - zoomX, y: event.touches[0].clientY - zoomY };
       }
+    }, { passive: true });
+    imgEl.addEventListener('touchmove', function(event) {
+      if (!touches) return;
+      if (event.touches.length === 2 && touches.distance) {
+        event.preventDefault();
+        var a = event.touches[0], b = event.touches[1];
+        setZoom(touches.scale * Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY) / touches.distance);
+      } else if (event.touches.length === 1 && zoomScale > 1 && touches.x !== undefined) {
+        event.preventDefault();
+        zoomX = event.touches[0].clientX - touches.x;
+        zoomY = event.touches[0].clientY - touches.y;
+        applyZoom();
+      }
+    }, { passive: false });
+    imgEl.addEventListener('touchend', function() { touches = null; });
+  }
+
+  function showTextCard(title, text) {
+    ++loadToken;
+    currentGallery = []; currentIndex = 0; resetZoom();
+    if (imgEl) { imgEl.removeAttribute('src'); imgEl.style.opacity = '1'; }
+    if (loaderEl) loaderEl.classList.remove('visible');
+    if (prevBtn) prevBtn.classList.remove('visible');
+    if (nextBtn) nextBtn.classList.remove('visible');
+    if (counterEl) counterEl.classList.remove('visible');
+    if (titleEl) titleEl.textContent = title || '';
+    if (descEl) descEl.textContent = text || '';
+    if (captionEl) captionEl.classList.add('visible');
+    modal.classList.add('text-only', 'open');
+    modal.setAttribute('aria-hidden', 'false');
+  }
+
+  function renderSlide(index) {
+    if (!currentGallery.length || index < 0 || index >= currentGallery.length) return;
+    currentIndex = index;
+    var item = currentGallery[index], token = ++loadToken;
+    resetZoom();
+    if (imgEl) { imgEl.removeAttribute('src'); imgEl.style.opacity = '0'; }
+    if (loaderEl) loaderEl.classList.add('visible');
+    if (prevBtn) prevBtn.classList.toggle('visible', index > 0);
+    if (nextBtn) nextBtn.classList.toggle('visible', index < currentGallery.length - 1);
+    if (counterEl) {
+      counterEl.textContent = (index + 1) + ' / ' + currentGallery.length;
+      counterEl.classList.toggle('visible', currentGallery.length > 1);
     }
-
-    var titleText = item.title || '';
-    var descText = item.desc || '';
-    if (titleEl) titleEl.textContent = titleText;
-    if (descEl) descEl.textContent = descText;
-
+    var title = item.title || '', desc = item.desc || '';
+    if (titleEl) titleEl.textContent = title;
+    if (descEl) descEl.textContent = desc;
     if (captionEl) {
-      var hasText = Boolean(titleText || descText);
-      captionEl.classList.toggle('visible', hasText);
-      captionEl.classList.toggle('align-left', descText.length > 260);
+      captionEl.classList.toggle('visible', Boolean(title || desc));
+      captionEl.classList.toggle('align-left', desc.length > 260);
     }
-
-    probeImage(item.basePath, function(resolvedUrl) {
+    probeImage(item.basePath, function(url) {
       if (token !== loadToken) return;
       if (loaderEl) loaderEl.classList.remove('visible');
-      if (resolvedUrl && imgEl) {
-        imgEl.src = resolvedUrl;
-        imgEl.style.opacity = '1';
+      if (!url) {
+        if (imgEl) imgEl.removeAttribute('src');
+        closeModal();
+        return;
+      }
+      if (imgEl) {
+        imgEl.onload = function() { if (token === loadToken) imgEl.style.opacity = '1'; };
+        imgEl.onerror = function() {
+          if (token !== loadToken) return;
+          closeModal();
+        };
+        imgEl.src = url;
+        if (imgEl.complete && imgEl.naturalWidth) imgEl.style.opacity = '1';
       }
     });
   }
 
   function openModalWithItems(items) {
-    if (!modal || !items.length) return;
+    if (!modal || !items || !items.length) return;
+    modal.classList.remove('text-only');
     currentGallery = items;
-modal.classList.remove('text-only');
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     renderSlide(0);
   }
-
   function closeModal() {
     if (!modal) return;
-    modal.classList.remove('open');
+    ++activeRequest; ++loadToken;
+    modal.classList.remove('open', 'text-only');
     modal.setAttribute('aria-hidden', 'true');
-    currentGallery = [];
-    if (imgEl) imgEl.src = '';
+    currentGallery = []; resetZoom();
+    if (imgEl) imgEl.removeAttribute('src');
   }
-
   if (closeBtn) closeBtn.addEventListener('click', closeModal);
   if (backdrop) backdrop.addEventListener('click', closeModal);
-  if (prevBtn) {
-    prevBtn.addEventListener('click', function() {
-      if (currentIndex > 0) renderSlide(currentIndex - 1);
-    });
-  }
-  if (nextBtn) {
-    nextBtn.addEventListener('click', function() {
-      if (currentIndex < currentGallery.length - 1) renderSlide(currentIndex + 1);
-    });
-  }
-
-  document.addEventListener('keydown', function(e) {
+  if (prevBtn) prevBtn.addEventListener('click', function() { renderSlide(currentIndex - 1); });
+  if (nextBtn) nextBtn.addEventListener('click', function() { renderSlide(currentIndex + 1); });
+  document.addEventListener('keydown', function(event) {
     if (!modal || !modal.classList.contains('open')) return;
-    if (e.key === 'Escape') closeModal();
-    if (e.key === 'ArrowLeft' && currentIndex > 0) renderSlide(currentIndex - 1);
-    if (e.key === 'ArrowRight' && currentIndex < currentGallery.length - 1) renderSlide(currentIndex + 1);
+    if (event.key === 'Escape') closeModal();
+    if (event.key === 'ArrowLeft') renderSlide(currentIndex - 1);
+    if (event.key === 'ArrowRight') renderSlide(currentIndex + 1);
   });
-    function openGuideText(title, text) {
-  if (!modal) return;
 
-  loadToken++;
-  currentGallery = [];
-  currentIndex = 0;
-
-  if (imgEl) {
-    imgEl.src = '';
-    imgEl.style.opacity = '1';
+  function hotspotKey(hotspot) {
+    var title = stripHtml(hotspot.title);
+    var text = stripHtml(hotspot.text);
+    return title && title !== 'Title' && title !== '<br>' && !/[а-яА-ЯёЁ]/.test(title) ? title : text;
   }
-
-  if (loaderEl) loaderEl.classList.remove('visible');
-  if (prevBtn) prevBtn.classList.remove('visible');
-  if (nextBtn) nextBtn.classList.remove('visible');
-  if (counterEl) counterEl.classList.remove('visible');
-
-  if (titleEl) titleEl.textContent = title;
-  if (descEl) descEl.textContent = text;
-
-  if (captionEl) {
-    captionEl.classList.add('visible');
-    captionEl.classList.add('align-left');
-  }
-
-  modal.classList.add('text-only');
-  modal.classList.add('open');
-modal.setAttribute('aria-hidden', 'false');
-}
-
-function handleExhibitClick(sceneId, hotspot) {
-  var rawTitle = stripHtml(hotspot.title);
+  function handleExhibitClick(sceneId, hotspot) {
+    var rawTitle = stripHtml(hotspot.title);
     var rawText = stripHtml(hotspot.text);
-if (
-  rawTitle === 'Экскурсовод' ||
-  rawTitle === 'Добро пожаловать в дом-музей им. В.И. Ленина!'
-) {
-  openGuideText(rawTitle, rawText);
-  return;
-}
-    var hasValidTitle = rawTitle && rawTitle !== 'Title' && !/[а-яА-ЯёЁ]/.test(rawTitle);
-    var keyName = hasValidTitle ? rawTitle : rawText;
-
-    if (keyName === 'portreti') {
-      openGramophone();
+    var key = hotspotKey(hotspot);
+    if (rawTitle === 'Экскурсовод' || rawTitle.indexOf('Добро пожаловать') === 0) {
+      showTextCard(rawTitle, rawText);
       return;
     }
-
+    if (key === 'portreti') { openGramophone(); return; }
     if (sceneId === '1-') {
-      if (keyName.indexOf('Lpage') !== -1 || keyName.indexOf('left') !== -1) {
-        openModalWithItems(buildPortalFlipbook('left'));
-        return;
+      if (key.indexOf('Lpage') !== -1 || key.indexOf('left') !== -1) {
+        openModalWithItems(buildPortalFlipbook('left')); return;
       }
-      if (keyName.indexOf('Rpage') !== -1 || keyName.indexOf('right') !== -1) {
-        openModalWithItems(buildPortalFlipbook('right'));
-        return;
+      if (key.indexOf('Rpage') !== -1 || key.indexOf('right') !== -1) {
+        openModalWithItems(buildPortalFlipbook('right')); return;
       }
     }
-
-    var folderName = SCENE_FOLDERS[sceneId] || '';
-    var folderDict = EXHIBIT_DATA[folderName] || {};
-    var seriesMatch = keyName.match(/^(.*)\((\d+)\)$/);
-
-    if (seriesMatch) {
-      var baseName = seriesMatch[1];
-      var startIdx = parseInt(seriesMatch[2], 10);
+    var folder = SCENE_FOLDERS[sceneId] || '';
+    var catalog = EXHIBIT_DATA[folder] || {};
+    var match = key.match(/^(.*)\((\d+)\)$/);
+    var request = ++activeRequest;
+    if (match) {
+      var base = match[1], selected = parseInt(match[2], 10);
+      // Numbered sets may start at zero or one. Stop at first absent number.
+      var first = 0;
       var collected = [];
-
-      var discoverNext = function(idx) {
-        var key = baseName + '(' + idx + ')';
-        var entry = folderDict[key];
-        var basePath = 'media/' + folderName + '/' + key;
-
-        probeImage(basePath, function(resolvedUrl) {
-          if (!resolvedUrl) {
+      function discover(number) {
+        if (request !== activeRequest || number > 100) return;
+        var name = base + '(' + number + ')';
+        var entry = catalog[name] || {};
+        var path = 'media/' + folder + '/' + name;
+        probeImage(path, function(url) {
+          if (request !== activeRequest) return;
+          if (!url) {
+            if (!collected.length && first === 0) { first = 1; discover(1); return; }
             if (!collected.length) {
-              collected.push({
-                basePath: basePath,
-                title: entry ? entry.title : '',
-                desc: entry ? entry.desc : ''
-              });
+              // Missing photo: do not create a card.
             }
-            openModalWithItems(collected);
             return;
           }
-          collected.push({
-            basePath: basePath,
-            title: entry ? entry.title : '',
-            desc: entry ? entry.desc : ''
-          });
-          discoverNext(idx + 1);
+          collected.push({ basePath: path, title: entry.title || '', desc: entry.desc || '' });
+          if (collected.length === 1) openModalWithItems(collected);
+          else if (currentGallery === collected) {
+            if (nextBtn) nextBtn.classList.toggle('visible', currentIndex < collected.length - 1);
+            if (counterEl) {
+              counterEl.textContent = (currentIndex + 1) + ' / ' + collected.length;
+              counterEl.classList.add('visible');
+            }
+          }
+          discover(number + 1);
         });
-      };
-
-      discoverNext(startIdx);
+      }
+      discover(first);
       return;
     }
-
-    var singleEntry = folderDict[keyName];
-    var fallbackTitle = (rawTitle && rawTitle !== 'Title') ? rawTitle : '';
-    var fallbackDesc = rawText || '';
-
-    openModalWithItems([{
-      basePath: 'media/' + folderName + '/' + keyName,
-      title: singleEntry ? singleEntry.title : fallbackTitle,
-      desc: singleEntry ? singleEntry.desc : fallbackDesc
-    }]);
+    var entry = catalog[key] || {};
+    var path = 'media/' + folder + '/' + key;
+    probeImage(path, function(url) {
+      if (request !== activeRequest) return;
+      if (url) openModalWithItems([{ basePath: path, title: entry.title || '', desc: entry.desc || '' }]);
+      // Missing photo: do not create a card.
+      // No image and no authored text: no broken image or invented caption.
+    });
   }
-
   var scenes = data.scenes.map(function(sceneData) {
     var urlPrefix = "tiles";
     var source = Marzipano.ImageUrlSource.fromString(
@@ -985,24 +1004,11 @@ if (
 
     header.appendChild(iconWrapper);
 
-        var cleanTitle = stripHtml(hotspot.title);
-    var cleanText = stripHtml(hotspot.text);
-    var hasValidTitle = cleanTitle && cleanTitle !== 'Title' && !/[а-яА-ЯёЁ]/.test(cleanTitle);
-    var keyName = hasValidTitle ? cleanTitle : cleanText;
-
-    var folderName = SCENE_FOLDERS[sceneId] || '';
-    var dictEntry = (EXHIBIT_DATA[folderName] || {})[keyName];
-   var hoverText = '';
-
-if (keyName === 'portreti') {
-  hoverText = 'Завести патефон';
-} else if (
-  cleanTitle === 'Экскурсовод' ||
-  cleanTitle === 'Добро пожаловать в дом-музей им. В.И. Ленина!'
-) {
-  hoverText = cleanTitle;
-}
-
+    var cleanTitle = stripHtml(hotspot.title);
+    var keyName = hotspotKey(hotspot);
+    var hoverText = '';
+    if (keyName === 'portreti') hoverText = 'Завести патефон';
+    else if (cleanTitle === 'Экскурсовод' || cleanTitle.indexOf('Добро пожаловать') === 0) hoverText = cleanTitle;
 
     if (hoverText) {
       var tooltip = document.createElement('div');
