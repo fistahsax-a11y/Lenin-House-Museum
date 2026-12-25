@@ -955,10 +955,16 @@ function renderSlide(index) {
 
     var folderName = SCENE_FOLDERS[sceneId] || '';
     var dictEntry = (EXHIBIT_DATA[folderName] || {})[keyName];
-    var hoverText = HOVER_LABELS[keyName]
-      || (dictEntry && dictEntry.title)
-      || (dictEntry && dictEntry.desc && dictEntry.desc.split('\n')[0])
-      || (/[а-яА-ЯёЁ]/.test(cleanTitle) ? cleanTitle : '');
+   var hoverText = '';
+
+if (keyName === 'portreti') {
+  hoverText = 'Завести патефон';
+} else if (
+  cleanTitle === 'Экскурсовод' ||
+  cleanTitle === 'Добро пожаловать в дом-музей им. В.И. Ленина!'
+) {
+  hoverText = cleanTitle;
+}
 
 
     if (hoverText) {
