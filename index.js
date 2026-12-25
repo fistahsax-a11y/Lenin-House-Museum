@@ -72,6 +72,25 @@
 
   var EXHIBIT_DATA = {
     'Entrance Hall': {
+'Meeting of Vladimir Lenin and Nadezhda Krupskaya with Alexander Tsyurupa, Agent of the Iskra Newspaper': {
+  title: 'Встреча В.И. Ленина и Н.К. Крупской с агентом газеты «Искра» А.Д. Цюрупой',
+  desc: 'Автор: Н.А. Иванов. 1984 г.'
+},
+
+"Vladimir Lenin's Arrival in Ufa": {
+  title: 'Приезд В.И. Ленина в Уфу. Лето 1900 года',
+  desc: 'Автор: Н.А. Иванов. 1984 г.'
+},
+
+'Mosaic Panel. Vladimir Lenin Lived and Worked Here': {
+  title: 'Панно. Мозаика. «Здесь жил и работал В.И. Ленин». 1985 г.',
+  desc: 'Автор: А.Н. Романов'
+},
+
+'Sculpture. League of Struggle for the Emancipation of the Working Class': {
+  title: 'Скульптура. «Союз борьбы за освобождение рабочего класса»',
+  desc: 'Автор: В.Е. Цигаль'
+},
       'Architectural model of the old Ufa railway station and the historical building of the V.I. Lenin House Museum in Ufa(0)': {
         title: '',
         desc: 'Старый железнодорожный вокзал г. Уфы и историческое здание Дома-музея В.И. Ленина (начало XX в.)'
