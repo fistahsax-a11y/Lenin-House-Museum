@@ -541,6 +541,18 @@ var modal = document.getElementById('exhibitModal');
   var titleEl = document.getElementById('exhibitTitle');
   var descEl = document.getElementById('exhibitDesc');
 
+  // Approved exhibit descriptions.
+  Object.keys(EXHIBIT_DATA).forEach(function(folder) { if (EXHIBIT_DATA[folder]["Mosaic Panel. Vladimir Lenin Lived and Worked Here"]) EXHIBIT_DATA[folder]["Mosaic Panel. Vladimir Lenin Lived and Worked Here"] = {"title": "Панно. Мозаика. «Здесь жил и работал В. И. Ленин». 1985 г.", "desc": "Это мозаичное панно с портретом В. И. Ленина и географией его жизни (от Шушенского до Уфы) создал уфимский художник, фронтовик Анатолий Никитович Романов. Не имея академического образования и проработав всю жизнь простым заводским оформителем, он изобрёл собственную технику мозаики: сам собирал на реках Башкирии ракушки, вручную колол их, сортировал перламутр по оттенкам и в сочетании со смальтой выкладывал изображение из тысяч мельчайших фрагментов, благодаря чему работа обретает живую глубину. В той же самой «ракушечной» технике он позже создал целый иконостас из 15 мозаичных икон для храма Спаса Нерукотворного в селе Ауструм"}; });
+  Object.keys(EXHIBIT_DATA).forEach(function(folder) { if (EXHIBIT_DATA[folder]["Interior Detail(0)"]) EXHIBIT_DATA[folder]["Interior Detail(0)"] = {"title": "Стол и стулья венские", "desc": "г. Радом, Россия (Польша). Фирма «Jacob & Josef Kohn». 1900–1914 гг. Бук, гнутая древесина"}; });
+  Object.keys(EXHIBIT_DATA).forEach(function(folder) { if (EXHIBIT_DATA[folder]["Kitchenware"]) EXHIBIT_DATA[folder]["Kitchenware"] = {"title": "", "desc": "Старинная кухонная утварь конца XIX — первой половины XX века"}; });
+  Object.keys(EXHIBIT_DATA).forEach(function(folder) { if (EXHIBIT_DATA[folder]["Plates"]) EXHIBIT_DATA[folder]["Plates"] = {"title": "", "desc": "Фаянсовое блюдо и фарфоровые тарелки, принадлежавшие семье Чоглоковых"}; });
+  Object.keys(EXHIBIT_DATA).forEach(function(folder) { if (EXHIBIT_DATA[folder]["Tea Service"]) EXHIBIT_DATA[folder]["Tea Service"] = {"title": "", "desc": "Чайный сервиз, принадлежавший семье Чоглоковых. Москва. Предприятие «Товарищество М. С. Кузнецова». Конец XIX — начало XX вв. Фарфор"}; });
+  Object.keys(EXHIBIT_DATA).forEach(function(folder) { if (EXHIBIT_DATA[folder]["Blouse and Skirt(0)"]) EXHIBIT_DATA[folder]["Blouse and Skirt(0)"] = {"title": "", "desc": "Блуза Н. К. Крупской. Крепдешин. Юбка Н. К. Крупской"}; });
+  Object.keys(EXHIBIT_DATA).forEach(function(folder) { if (EXHIBIT_DATA[folder]["Dutch Stove(0)"]) EXHIBIT_DATA[folder]["Dutch Stove(0)"] = {"title": "Отопительная печь «голландка»", "desc": "Рельефная топочная дверца уральского художественного литья (конец XIX века, выпускалась, в частности, на Каслинском и Кусинском заводах) с популярным сюжетом «Пожарное депо» — здание с каланчой в обрамлении гирлянд и птиц по бокам"}; });
+  Object.keys(EXHIBIT_DATA).forEach(function(folder) { if (EXHIBIT_DATA[folder]["Dutch Stove(1)"]) EXHIBIT_DATA[folder]["Dutch Stove(1)"] = {"title": "", "desc": "В центре створки размещена рельефная распустившаяся роза, по периметру — растительный орнамент (рокайльные завитки и листья), а внизу — ряд из семи вертикальных прорезей (душников) для подачи воздуха в топку, поскольку у классических «голландок» часто не было отдельного поддувала. Позже этот же рисунок перешёл и в раннесоветское печное литьё"}; });
+  Object.keys(EXHIBIT_DATA).forEach(function(folder) { if (EXHIBIT_DATA[folder]["Painting. Vladimir Lenin Among His Family"]) EXHIBIT_DATA[folder]["Painting. Vladimir Lenin Among His Family"] = {"title": "Картина «В. И. Ленин среди родных». Лето 1900 г.", "desc": "Автор: Герасимов К. 1955 г."}; });
+  Object.keys(EXHIBIT_DATA).forEach(function(folder) { if (EXHIBIT_DATA[folder]["Whatnot Stand(0)"]) EXHIBIT_DATA[folder]["Whatnot Stand(0)"] = {"title": "Этажерка", "desc": "Уфа. Конец XIX — начало XX вв. Дерево, лак. Кустарное производство"}; });
+  Object.keys(EXHIBIT_DATA).forEach(function(folder) { if (EXHIBIT_DATA[folder]["Mirror"]) EXHIBIT_DATA[folder]["Mirror"] = {"title": "Спасибо, что прошли виртуальный тур до конца!", "desc": "Проект был создан Хайрулиным Русланом, студентом 3 курса ИИГУ, под руководством доктора философских наук, профессора Лукмановой Рушаны Хусаиновны. Если у вас возникли вопросы, буду рад пообщаться:\\nПочта: fistahsax@gmail.com\\nТелефон: +7 (908) 353-91-86"}; });
   var currentGallery = [];
   var currentIndex = 0;
   var loadToken = 0;
@@ -557,25 +569,34 @@ var modal = document.getElementById('exhibitModal');
   var dragging = false, dragX = 0, dragY = 0;
   var touches = null;
 
+  var pendingImages = Object.create(null);
   function probeImage(basePath, callback) {
     if (Object.prototype.hasOwnProperty.call(imageCache, basePath)) {
       callback(imageCache[basePath]); return;
     }
+    if (pendingImages[basePath]) { pendingImages[basePath].push(callback); return; }
+    pendingImages[basePath] = [callback];
     var extensions = ['.jpg', '.JPG', '.png', '.PNG', '.jpeg', '.JPEG'];
     var index = 0;
-    function tryNext() {
-      if (index === extensions.length) {
-        imageCache[basePath] = null;
-        callback(null);
-        return;
-      }
-      var url = encodeURI(basePath + extensions[index++]);
-      var test = new Image();
-      test.onload = function() { imageCache[basePath] = url; callback(url); };
-      test.onerror = tryNext;
-      test.src = url;
+    function finish(url) {
+      imageCache[basePath] = url;
+      var callbacks = pendingImages[basePath]; delete pendingImages[basePath];
+      callbacks.forEach(function(fn) { fn(url); });
     }
-    tryNext();
+    function attempt() {
+      if (index >= extensions.length) { finish(null); return; }
+      var url = encodeURI(basePath + extensions[index++]);
+      var image = new Image();
+      image.onload = function() { finish(url); };
+      image.onerror = attempt;
+      image.src = url;
+    }
+    attempt();
+  }
+  function preloadNeighbors() {
+    [currentIndex - 1, currentIndex + 1].forEach(function(i) {
+      if (i >= 0 && i < currentGallery.length) probeImage(currentGallery[i].basePath, function() {});
+    });
   }
 
   function buildPortalFlipbook(side) {
@@ -593,6 +614,16 @@ var modal = document.getElementById('exhibitModal');
     if (imgEl) imgEl.style.transform = '';
   }
   function applyZoom() {
+    if (imgEl && imgEl.parentElement) {
+      var viewport = imgEl.parentElement.getBoundingClientRect();
+      var natural = imgEl.getBoundingClientRect();
+      var baseWidth = natural.width / (zoomScale || 1);
+      var baseHeight = natural.height / (zoomScale || 1);
+      var limitX = Math.max(0, (baseWidth * zoomScale - viewport.width) / 2);
+      var limitY = Math.max(0, (baseHeight * zoomScale - viewport.height) / 2);
+      zoomX = Math.max(-limitX, Math.min(limitX, zoomX));
+      zoomY = Math.max(-limitY, Math.min(limitY, zoomY));
+    }
     if (imgEl) imgEl.style.transform = 'translate(' + zoomX + 'px,' + zoomY + 'px) scale(' + zoomScale + ')';
   }
   function setZoom(next) {
@@ -664,7 +695,7 @@ var modal = document.getElementById('exhibitModal');
     currentIndex = index;
     var item = currentGallery[index], token = ++loadToken;
     resetZoom();
-    if (imgEl) { imgEl.removeAttribute('src'); imgEl.style.opacity = '0'; }
+    if (imgEl) { imgEl.style.opacity = '0'; }
     if (loaderEl) loaderEl.classList.add('visible');
     if (prevBtn) prevBtn.classList.toggle('visible', index > 0);
     if (nextBtn) nextBtn.classList.toggle('visible', index < currentGallery.length - 1);
@@ -679,6 +710,7 @@ var modal = document.getElementById('exhibitModal');
       captionEl.classList.toggle('visible', Boolean(title || desc));
       captionEl.classList.toggle('align-left', desc.length > 260);
     }
+    preloadNeighbors();
     probeImage(item.basePath, function(url) {
       if (token !== loadToken) return;
       if (loaderEl) loaderEl.classList.remove('visible');
@@ -699,13 +731,13 @@ var modal = document.getElementById('exhibitModal');
     });
   }
 
-  function openModalWithItems(items) {
+  function openModalWithItems(items, selectedIndex) {
     if (!modal || !items || !items.length) return;
     modal.classList.remove('text-only');
     currentGallery = items;
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
-    renderSlide(0);
+    renderSlide(selectedIndex || 0);
   }
   function closeModal() {
     if (!modal) return;
@@ -736,7 +768,7 @@ var modal = document.getElementById('exhibitModal');
     var rawText = stripHtml(hotspot.text);
     var key = hotspotKey(hotspot);
     if (rawTitle === 'Экскурсовод' || rawTitle.indexOf('Добро пожаловать') === 0) {
-      showTextCard(rawTitle, rawText);
+      showTextCard(rawTitle, sceneId === '5--' ? "В июне Ленин вновь приехал в Уфу и провёл здесь около трёх недель. Комнаты располагались в мезонине, а хозяйка Прасковья Чоглокова занимала первый этаж. Здесь Ленин проводил встречи с революционерами, обсуждая планы подпольной работы. Собрания проходили под угрозой появления жандармов. В случае опасности гостей мог предупредить звон колокольчика с первого этажа, а через окна можно было незаметно покинуть дом. Однако подтверждений подобных побегов нет" : rawText);
       return;
     }
     if (key === 'portreti') { openGramophone(); return; }
@@ -751,49 +783,30 @@ var modal = document.getElementById('exhibitModal');
     var folder = SCENE_FOLDERS[sceneId] || '';
     var catalog = EXHIBIT_DATA[folder] || {};
     var match = key.match(/^(.*)\((\d+)\)$/);
-    var request = ++activeRequest;
     if (match) {
-      var base = match[1], selected = parseInt(match[2], 10);
-      // Numbered sets may start at zero or one. Stop at first absent number.
-      var first = 0;
-      var collected = [];
-      function discover(number) {
-        if (request !== activeRequest || number > 100) return;
-        var name = base + '(' + number + ')';
+      var base = match[1];
+      var keys = Object.keys(catalog).filter(function(name) {
+        var m = name.match(/^(.*)\((\d+)\)$/);
+        return m && m[1] === base;
+      }).sort(function(a,b) { return Number(a.match(/\((\d+)\)$/)[1]) - Number(b.match(/\((\d+)\)$/)[1]); });
+      // These are independent works, not pages of a single gallery.
+      if (base === 'Vladimir Lenin\'s Meeting with Social Democrats in Ufa') keys = [key];
+      if (keys.indexOf(key) < 0) keys.push(key);
+      var items = keys.map(function(name) {
         var entry = catalog[name] || {};
-        var path = 'media/' + folder + '/' + name;
-        probeImage(path, function(url) {
-          if (request !== activeRequest) return;
-          if (!url) {
-            if (!collected.length && first === 0) { first = 1; discover(1); return; }
-            if (!collected.length) {
-              // Missing photo: do not create a card.
-            }
-            return;
-          }
-          collected.push({ basePath: path, title: entry.title || '', desc: entry.desc || '' });
-          if (collected.length === 1) openModalWithItems(collected);
-          else if (currentGallery === collected) {
-            if (nextBtn) nextBtn.classList.toggle('visible', currentIndex < collected.length - 1);
-            if (counterEl) {
-              counterEl.textContent = (currentIndex + 1) + ' / ' + collected.length;
-              counterEl.classList.add('visible');
-            }
-          }
-          discover(number + 1);
-        });
-      }
-      discover(first);
+        return {basePath:'media/' + folder + '/' + name, title:entry.title || '', desc:entry.desc || ''};
+      });
+      openModalWithItems(items, Math.max(0, keys.indexOf(key)));
       return;
     }
     var entry = catalog[key] || {};
-    var path = 'media/' + folder + '/' + key;
-    probeImage(path, function(url) {
-      if (request !== activeRequest) return;
-      if (url) openModalWithItems([{ basePath: path, title: entry.title || '', desc: entry.desc || '' }]);
-      // Missing photo: do not create a card.
-      // No image and no authored text: no broken image or invented caption.
-    });
+    if (/Стул венский|Johann Kohn|Jacob & Josef Kohn/i.test(rawText) ||
+        (sceneId === '6--' && /Радом|Гнутье/.test(rawText))) {
+      showTextCard('Стул венский', 'г. Радом, Польша. Фирма «Jacob & Josef Kohn». 1900–1914 гг. Бук, гнутая древесина');
+      return;
+    }
+    openModalWithItems([{basePath:'media/' + folder + '/' + key,
+      title:entry.title || '', desc:entry.desc || ''}]);
   }
   var scenes = data.scenes.map(function(sceneData) {
     var urlPrefix = "tiles";
