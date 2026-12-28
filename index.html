@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport"
@@ -15,7 +15,7 @@
 
 <div id="pano"></div>
 
-<div id="sceneList">
+<nav id="sceneList" aria-label="Помещения музея">
   <ul class="scenes">
 
     <li>
@@ -61,11 +61,12 @@
     </li>
 
   </ul>
-</div>
+</nav>
 
 <div id="titleBar">
-  <h1 class="sceneName"></h1>
+  <h1 class="sceneName" aria-live="polite"></h1>
 </div>
+
 <a href="javascript:void(0)" id="autorotateToggle">
   <img class="icon off" src="img/play.png">
   <img class="icon on" src="img/pause.png">
@@ -116,7 +117,6 @@
    class="viewControlButton viewControlButton-6">
   <img class="icon" src="img/minus.png">
 </a>
-
 <!-- Плавающий плеер патефона -->
 
 <div id="gramophonePlayer"
@@ -152,6 +152,7 @@
   </button>
 
 </div>
+
 <!-- Окно просмотра экспонатов -->
 
 <div id="exhibitModal"
@@ -162,7 +163,8 @@
 
   <div class="exhibit-dialog"
        role="dialog"
-       aria-modal="true">
+       aria-modal="true"
+       aria-label="Экспонат музея">
 
     <!-- Кнопка закрытия -->
 
@@ -245,7 +247,6 @@
   </div>
 
 </div>
-
 <!-- Библиотеки виртуального тура -->
 
 <script src="vendor/screenfull.min.js"></script>
