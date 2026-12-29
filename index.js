@@ -115,17 +115,17 @@
 
       'Model of the paddle steamer Ost, on which Vladimir Lenin, Anna Ulyanova-Yelizarova, and Maria Ulyanova arrived in Ufa': {
         title: 'Макет парохода «Ост»',
-        desc: 'Макет парохода «Ост», на котором 28 (13) июня 1900 г. в Уфу приехали В. И. Ленин, А. И. Ульянова-Елизарова и М. А. Ульянова.\n\nПолистирол, клей, краска. 1984 г.\n\nМакет парохода «Ост» сделал простой уфимский моряк-речник Минансаф Исламович Исрафилов. Он окончил речное училище в Затоне, всю жизнь ходил на пароходах, а выйдя на пенсию, увлёкся судомоделизмом. Профильного художественного образования у него не было, всё делал по наитию. Кроме парохода, он подарил музею макет крейсера «Аврора»'
+        desc: 'Макет парохода «Ост», на котором 28 (13) июня 1900 г. в Уфу приехали В. И. Ленин, А. И. Ульянова-Елизарова и М. А. Ульянова. Полистирол, клей, краска. 1984 г.\n\nМакет парохода «Ост» сделал простой уфимский моряк-речник Минансаф Исламович Исрафилов. Он окончил речное училище в Затоне, всю жизнь ходил на пароходах, а выйдя на пенсию, увлёкся судомоделизмом. Профильного художественного образования у него не было, всё делал по наитию. Кроме парохода, он подарил музею макет крейсера «Аврора»'
       },
 
       'Diorama of the house in the village of Shushenskoye where Vladimir Lenin lived during his exile': {
-        title: '',
-        desc: 'Макет дома в с. Шушенское, в котором жил В. И. Ленин во время ссылки'
+        title: 'Макет дома в с. Шушенское, в котором жил В. И. Ленин во время ссылки',
+        desc: ''
       },
 
       'Architectural model of the old Ufa railway station, where Vladimir Lenin and Nadezhda Krupskaya arrived on the Irkutsk–Moscow express train(0)': {
-        title: 'Макет старого уфимского железнодорожного вокзала',
-        desc: 'Макет старого уфимского железнодорожного вокзала, на который прибыли В. И. Ленин и Н. К. Крупская на скором поезде Иркутск — Москва.\n\nПервый каменный вокзал Уфы открыли в 1888 году одновременно с запуском железнодорожного моста через реку Белую, что впервые связало город с железнодорожной сетью страны. Почти восемьдесят лет это здание служило главными железнодорожными воротами города и принимало составы Транссибирской магистрали, пока в 1967 году его не снесли из-за возросшего потока пассажиров. Сегодня на месте исторического вокзала стоит современный вокзальный комплекс со стеклянным куполом и крытым переходом над путями'
+        title: '',
+        desc: 'Первый каменный вокзал Уфы открыли в 1888 году одновременно с запуском железнодорожного моста через реку Белую, что впервые связало город с железнодорожной сетью страны. Почти восемьдесят лет это здание служило главными железнодорожными воротами города и принимало составы Транссибирской магистрали, пока в 1967 году его не снесли из-за возросшего потока пассажиров. Сегодня на месте исторического вокзала стоит современный вокзальный комплекс со стеклянным куполом и крытым переходом над путями'
       },
 
       'Mosaic Panel. Vladimir Lenin Lived and Worked Here': {
@@ -139,8 +139,8 @@
       },
 
       'Book Display To Children About Lenin': {
-        title: '',
-        desc: 'Выставка «Детям о Ленине»'
+        title: 'Выставка «Детям о Ленине»',
+        desc: ''
       },
 
       'Display Case Dedicated to the Publication and Clandestine Delivery of the Newspaper Iskra(0)': {
@@ -149,8 +149,8 @@
       },
 
       'Display Case Dedicated to the Publication and Clandestine Delivery of the Newspaper Iskra(1)': {
-        title: '',
-        desc: 'Схема доставки газеты «Искра» в Уфу'
+        title: 'Схема доставки газеты «Искра» в Уфу',
+        desc: ''
       },
 
       'Display Case Dedicated to the Publication and Clandestine Delivery of the Newspaper Iskra(2)': {
@@ -181,6 +181,32 @@
     },
     'Main Exhibition Hall': {
 
+      'Mosaic Panel. Vladimir Lenin': {
+        title: 'Панно. Мозаика. В. И. Ленин',
+        desc: 'Автор: А. Н. Романов, 1986 г.'
+      },
+
+      'Painting. Vladimir Lenin on the Tribune': {
+        title: 'Картина. В. И. Ленин на трибуне',
+        desc: 'Автор: Н. Куприянов, 1985 г.'
+      },
+
+      'Portrait of Vladimir Lenin by the Soviet artist Ivan Kosmin': {
+        title: 'Портрет В. И. Ленина. 1923 г.',
+        desc: 'Автор: И. В. Космин (1882–1973 гг.)'
+      },
+
+      'Portrait of Nadezhda Krupskaya. First Floor': {
+        title: 'Портрет Надежды Константиновны Крупской. 1900 г.',
+        desc: 'Автор: Н. Куприянов, 1990 г.'
+      },
+
+      'Painting. Vladimir Lenin (Ulyanov), Chairman of the Council of People\'s Commissars': {
+        title: 'Картина. В. И. Ленин (Ульянов) — председатель СНК',
+        desc: 'Автор: Н. Филатов, 1985 г.'
+      },
+
+
       'Mosaic Panel. Vladimir Lenin Lived and Worked Here': {
         title: 'Панно. Мозаика. «Здесь жил и работал В. И. Ленин». 1985 г.',
         desc: 'Это мозаичное панно с портретом В. И. Ленина и географией его жизни (от Шушенского до Уфы) создал уфимский художник, фронтовик Анатолий Никитович Романов. Не имея академического образования и проработав всю жизнь простым заводским оформителем, он изобрёл собственную технику мозаики: сам собирал на реках Башкирии ракушки, вручную колол их, сортировал перламутр по оттенкам и в сочетании со смальтой выкладывал изображение из тысяч мельчайших фрагментов, благодаря чему работа обретает живую глубину.\n\nВ той же самой «ракушечной» технике он позже создал целый иконостас из 15 мозаичных икон для храма Спаса Нерукотворного в селе Ауструм'
@@ -202,8 +228,8 @@
       },
 
       'Dress, coat, jacket(0)': {
-        title: '',
-        desc: 'Слева:\nПлатье отрезное, с длинными рукавами, на манжетах, с двумя пуговицами, отложным воротником, накладными карманами, в мелкую полоску, Н. К. Крупской, 1938 г.; пальто демисезонное, чёрное, драповое, Н. К. Крупской, 1938 г.\n\nСправа:\nЖакет, сарафан серо-голубого цвета в мелкую клетку, Н. К. Крупской, 1938 г.'
+        title: 'Одежда Н. К. Крупской',
+        desc: 'Слева:\nПлатье отрезное, с длинными рукавами, на манжетах, с двумя пуговицами, отложным воротником, накладными карманами, в мелкую полоску, 1938 г.\nпальто демисезонное, чёрное, драповое, 1938 г.\nСправа:\nЖакет, сарафан серо-голубого цвета в мелкую клетку, Н. К. Крупской, 1938 г.'
       },
 
       'Dress, coat, jacket(1)': {
@@ -212,28 +238,28 @@
       },
 
       "Exhibition Dedicated to Commemorative Medals and Badges Marking Vladimir Lenin's Birth Anniversaries": {
-        title: '',
-        desc: 'Выставка, посвящённая памятным медалям и значкам к годовщинам со дня рождения В. И. Ленина'
+        title: 'Выставка, посвящённая памятным медалям и значкам к годовщинам со дня рождения В. И. Ленина',
+        desc: ''
       },
 
       'Exhibition Dedicated to Komsomol Day(0)': {
-        title: '',
-        desc: 'Выставка, посвящённая Дню комсомола'
+        title: 'Выставка, посвящённая Дню комсомола',
+        desc: ''
       },
 
       'Exhibition Dedicated to Medals and Badges Bearing the Name of Vladimir Lenin': {
-        title: '',
-        desc: 'Выставка, посвящённая медалям и значкам, носящим имя В. И. Ленина'
+        title: 'Выставка, посвящённая медалям и значкам, носящим имя В. И. Ленина',
+        desc: ''
       },
 
       'Exhibition Dedicated to Nadezhda Krupskaya and Her Contribution to the Establishment of the Young Pioneer Organization(0)': {
-        title: '',
-        desc: 'Выставка, посвящённая личности Надежды Константиновны Крупской и её вкладу в создание пионерской организации'
+        title: 'Выставка, посвящённая личности Надежды Константиновны Крупской и её вкладу в создание пионерской организации',
+        desc: ''
       },
 
       'Exhibition Vladimir Lenin and the October Revolution(0)': {
-        title: '',
-        desc: 'Выставка «Ленин и Октябрьская революция 1917 г.»'
+        title: 'Выставка «Ленин и Октябрьская революция 1917 г.»',
+        desc: ''
       },
 
       'Exhibition Vladimir Lenin and the October Revolution': {
@@ -242,8 +268,8 @@
       },
 
       "Exhibition Vladimir Lenin's Birthday": {
-        title: '',
-        desc: 'Выставка «День рождения В. И. Ленина»'
+        title: 'Выставка «День рождения В. И. Ленина»',
+        desc: ''
       },
 
       'Longcase Clock': {
@@ -272,8 +298,8 @@
       },
 
       'Sculpture. Vladimir Lenin and the October Revolution(2)': {
-        title: '',
-        desc: 'Левый профиль'
+        title: 'Левый профиль',
+        desc: ''
       },
 
       'Sculpture. Vladimir Lenin Signing the Decree on the Formation of the Bashkir ASSR': {
@@ -292,13 +318,13 @@
       },
 
       'Upright Piano(1)': {
-        title: '',
-        desc: 'Макет паровоза 293, на котором В. И. Ленин прибыл в Петроград 3 апреля 1917 г.'
+        title: 'Макет паровоза 293, на котором В. И. Ленин прибыл в Петроград 3 апреля 1917 г.',
+        desc: ''
       },
 
       'Upright Piano(2)': {
-        title: '',
-        desc: 'Патефон. Передан в дар Раисом Абзалетдиновичем Сахабутдиновым (Дюртюлинское МО БРО ПП КПРФ)'
+        title: 'Патефон. Передан в дар Раисом Абзалетдиновичем Сахабутдиновым (Дюртюлинское МО БРО ПП КПРФ)',
+        desc: ''
       },
 
       'Vladimir Lenin and Nadezhda Krupskaya in Ufa': {
@@ -315,13 +341,13 @@
     'Side Room': {
 
       'Architectural Model of House No. 58 on Moskovskaya Street in Simbirsk, Where the Ulyanov Family Lived': {
-        title: '',
-        desc: 'Макет дома № 58 по ул. Московской в г. Симбирске (ныне г. Ульяновск, ул. Ленина), где жила семья Ульяновых в 1878–1887 гг.'
+        title: 'Макет дома № 58 по ул. Московской в г. Симбирске (ныне г. Ульяновск, ул. Ленина), где жила семья Ульяновых в 1878–1887 гг.',
+        desc: ''
       },
 
       'Archival Photograph. The Ulyanov Family': {
-        title: '',
-        desc: 'Семья Ульяновых. 1879 год'
+        title: 'Семья Ульяновых. 1879 год',
+        desc: ''
       },
 
       'Archival Photographs of Old Ufa': {
@@ -360,18 +386,18 @@
       },
 
       "Vladimir Lenin's Brothers and Sisters": {
-        title: '',
+        title: 'Братья и сёстры Ульяновы',
         desc: 'Верхний ряд (слева направо):\nАнна Ильинична Ульянова (1864–1935); Александр Ильич Ульянов (1866–1887); Владимир Ильич Ульянов (Ленин) (1870–1924)\n\nНижний ряд (слева направо):\nОльга Ильинична Ульянова (1871–1891); Дмитрий Ильич Ульянов (1874–1943); Мария Ильинична Ульянова (1878–1937)'
       },
 
       "Vladimir Lenin's Parents": {
-        title: '',
-        desc: 'Родители В. И. Ленина:\n\nИлья Николаевич Ульянов (1831–1886)\n\nМария Александровна Ульянова (1835–1916)'
+        title: 'Родители В. И. Ленина:',
+        desc: 'Илья Николаевич Ульянов (1831–1886)\nМария Александровна Ульянова (1835–1916)'
       },
 
       "Vladimir Lenin's Student Years": {
-        title: '',
-        desc: 'Учёба В. И. Ленина в Симбирской гимназии и Казанском университете'
+        title: 'Учёба В. И. Ленина в Симбирской гимназии и Казанском университете',
+        desc: ''
       }
 
     },
@@ -425,6 +451,11 @@
     },
     'Mezzanine - Middle': {
 
+      'Blouse and Skirt(1)': {
+        title: 'Одежда Н. К. Крупской:',
+        desc: 'Блуза. Крепдешин.\nЮбка.'
+      },
+
       'Blouse and Skirt(0)': {
         title: '',
         desc: 'Блуза (крепдешин) и юбка Н. К. Крупской'
@@ -445,6 +476,11 @@
         desc: 'Автор: К. Герасимов. 1955 г.'
       },
 
+      'Whatnot Stand(1)': {
+        title: 'Этажерка',
+        desc: 'Уфа. Конец XIX — начало XX вв. Дерево, лак.\nКустарное производство'
+      },
+
       'Whatnot Stand(0)': {
         title: '',
         desc: 'Этажерка.\n\nУфа. Конец XIX — начало XX вв. Дерево, лак.\n\nКустарное производство'
@@ -455,19 +491,19 @@
 
       "Books from Vladimir Lenin's Personal Collection(1)": {
         title: 'Книги из личной коллекции В. И. Ленина',
-        desc: 'Нижняя полка (справа налево):\n\n' +
-          'Н. Некрасов. Стихотворения. Т. I, ч. I, издание VI. СПб., 1873, 277 с.;\n\n' +
-          'Н. Добролюбов. Собрание сочинений. Т. 3, издание V. СПб., 1896, 548 с.;\n\n' +
-          'В. Белинский. Избранные произведения в 15 томах. Т. 3, издательство Б. К. Фукса;\n\n' +
-          'М. Задер. История Германии (на немецком языке). Т. 1, 562, 564 с.;\n\n' +
-          'М. Задер. История Германии (на немецком языке). Т. 2, 562, 564 с.;\n\n' +
-          'Н. Костомаров. Русская история в описаниях её главнейших деятелей. Выпуск I. СПб., 1873, 737 с.;\n\n' +
-          'Д. Иловайский. Сочинения. История России. Т. 2. Московско-Литовский период, или Собиратели России. М., 1884.\n\n' +
-          'Средняя полка (справа налево):\n\n' +
-          'А. Конан-Дойль. Полное собрание сочинений. Михей Кларк: исторический роман. Перевод с предисловием Н. Д. Облеухова. Т. 2, кн. 5–6. СПб.: Книгоиздательство П. П. Сойкина, 1909, 503 с.;\n\n' +
-          'А. Конан-Дойль. Полное собрание сочинений. Вокруг красной лампы. Т. 3, кн. 9–10. СПб.: Книгоиздательство П. П. Сойкина, 1909, 237 с.;\n\n' +
-          'Ч. Ветринский (Вас. Е. Чешихин). Н. А. Некрасов в воспоминаниях современников, письмах и несобранных произведениях. М., 1911, XII, 303 с.;\n\n' +
-          'Н. Добролюбов. Собрание сочинений. Т. 4. СПб., 1896, 674 с.;\n\n' +
+        desc: 'Нижняя полка (справа налево):\n' +
+          'Н. Некрасов. Стихотворения. Т. I, ч. I, издание VI. СПб., 1873, 277 с.;\n' +
+          'Н. Добролюбов. Собрание сочинений. Т. 3, издание V. СПб., 1896, 548 с.;\n' +
+          'В. Белинский. Избранные произведения в 15 томах. Т. 3, издательство Б. К. Фукса;\n' +
+          'М. Задер. История Германии (на немецком языке). Т. 1, 562, 564 с.;\n' +
+          'М. Задер. История Германии (на немецком языке). Т. 2, 562, 564 с.;\n' +
+          'Н. Костомаров. Русская история в описаниях её главнейших деятелей. Выпуск I. СПб., 1873, 737 с.;\n' +
+          'Д. Иловайский. Сочинения. История России. Т. 2. Московско-Литовский период, или Собиратели России. М., 1884.\n' +
+          'Средняя полка (справа налево):\n' +
+          'А. Конан-Дойль. Полное собрание сочинений. Михей Кларк: исторический роман. Перевод с предисловием Н. Д. Облеухова. Т. 2, кн. 5–6. СПб.: Книгоиздательство П. П. Сойкина, 1909, 503 с.;\n' +
+          'А. Конан-Дойль. Полное собрание сочинений. Вокруг красной лампы. Т. 3, кн. 9–10. СПб.: Книгоиздательство П. П. Сойкина, 1909, 237 с.;\n' +
+          'Ч. Ветринский (Вас. Е. Чешихин). Н. А. Некрасов в воспоминаниях современников, письмах и несобранных произведениях. М., 1911, XII, 303 с.;\n' +
+          'Н. Добролюбов. Собрание сочинений. Т. 4. СПб., 1896, 674 с.;\n' +
           'Шарль Сеньобос. Политическая история современной Европы. Эволюция партий и политических форм. 1814–1826. Т. I. СПб., 1898'
       },
 
@@ -483,7 +519,7 @@
 
       'Desk at the End of the Mezzanine(1)': {
         title: 'Письмо В. И. Ленина матери М. А. Ульяновой. 2 июля 1900 г. (из Уфы в Подольск)',
-        desc: 'Дорогая мамаша! К сожалению, должен сообщить тебе, что наше свидание несколько откладывается: я хочу съездить к товарищу в Сибирь, и потому раньше как 20-го или 21-го июля (вероятнее, однако, 20-го) проезжать через Подольск не буду. А затем мне останется только собрать вещи, выправить паспорта и можно ехать дальше. Если вещей ещё нет, очень прошу Митю принять самые энергичные меры, до собственной поездки включительно. Наши все здоровы и шлют приветы.\n\nКрепко обнимаю тебя, моя дорогая, и шлю привет всем нашим.\n\nТвой В. У.'
+        desc: 'Дорогая мамаша! К сожалению, должен сообщить тебе, что наше свидание несколько откладывается: я хочу съездить к товарищу в Сибирь, и потому раньше как 20-го или 21-го июля (вероятнее, однако, 20-го) проезжать через Подольск не буду. А затем мне останется только собрать вещи, выправить паспорта и можно ехать дальше. Если вещей ещё нет, очень прошу Митю принять самые энергичные меры, до собственной поездки включительно. Наши все здоровы и шлют приветы.\n\nКрепко обнимаю тебя, моя дорогая, и шлю привет всем нашим.\n\nТвой В. У.\nПодпись'
       },
 
       'Desk at the End of the Mezzanine(2)': {
@@ -492,23 +528,23 @@
       },
 
       'Desk at the End of the Mezzanine(3)': {
-        title: '',
-        desc: 'Чернильница с перьевой ручкой'
+        title: 'Чернильница с перьевой ручкой',
+        desc: ''
       },
 
       'Desk at the End of the Mezzanine(4)': {
-        title: '',
-        desc: 'Пресс-папье для промокания чернил'
+        title: 'Пресс-папье для промокания чернил',
+        desc: ''
       },
 
       'Desk at the End of the Mezzanine(5)': {
-        title: '',
-        desc: 'Настольная керосиновая лампа'
+        title: 'Настольная керосиновая лампа',
+        desc: ''
       },
 
       'Desk at the End of the Mezzanine(6)': {
-        title: '',
-        desc: 'Выдвижной ящик с замком'
+        title: 'Выдвижной ящик с замком',
+        desc: ''
       },
       'Hanging Lamp': {
         title: 'Люстра подвесная (переделанная из керосиновой лампы)',
@@ -541,18 +577,18 @@
       },
 
       "Nadezhda Krupskaya's Wall Clock": {
-        title: '',
-        desc: 'Личные часики-ходики Н. К. Крупской, подаренные ею к открытию музея 21 января 1941 года'
+        title: 'Личные часики-ходики Н. К. Крупской, подаренные ею к открытию музея 21 января 1941 года',
+        desc: ''
       },
 
       'Portrait at the End of the Mezzanine. Nadezhda Krupskaya': {
-        title: '',
-        desc: 'Портрет Н. К. Крупской. 1900 год.\n\nХудожник Н. А. Мамаев.\n\n1974 год'
+        title: 'Портрет Н. К. Крупской',
+        desc: '1900 год. Художник Н. А. Мамаев.\n1974 год'
       },
 
       'Vase-Shaped Table Kerosene Lamp(1)': {
-        title: '',
-        desc: 'Лампа керосиновая настольная вазообразная'
+        title: 'Лампа керосиновая настольная вазообразная',
+        desc: ''
       },
 
       'Wallpaper Fragment': {
@@ -770,19 +806,28 @@
       '.JPEG'
     ];
 
+    // Для двух папок мезонина допускаем различие дефиса и тире
+    // в имени каталога на диске. Остальные помещения не затрагиваем.
+    var paths = [basePath];
+    if (basePath.indexOf('media/Mezzanine - Start/') === 0 ||
+        basePath.indexOf('media/Mezzanine - Middle/') === 0) {
+      paths.push(basePath.replace('Mezzanine - ', 'Mezzanine – '));
+      paths.push(basePath.replace('Mezzanine - ', 'Mezzanine — '));
+    }
     var index = 0;
 
     function tryNext() {
 
-      // Все варианты проверены
-      if (index >= extensions.length) {
+      // Проверены все расширения во всех допустимых вариантах пути.
+      if (index >= paths.length * extensions.length) {
         imageCache[basePath] = null;
         callback(null);
         return;
       }
 
       var url = encodeURI(
-        basePath + extensions[index]
+        paths[Math.floor(index / extensions.length)] +
+        extensions[index % extensions.length]
       );
 
       index++;
@@ -940,17 +985,26 @@
       { passive: false }
     );
 
+    var imageDragMoved = false;
+    var lastImagePointerType = '';
+    var imageDragStartX = 0;
+    var imageDragStartY = 0;
+
     // Начало перемещения мышью
     imgEl.addEventListener(
       'pointerdown',
       function(event) {
 
+        lastImagePointerType = event.pointerType;
         if (event.pointerType === 'touch') return;
         if (zoomScale <= 1) return;
 
         event.preventDefault();
 
         dragging = true;
+        imageDragMoved = false;
+        imageDragStartX = event.clientX;
+        imageDragStartY = event.clientY;
 
         dragX = event.clientX - zoomX;
         dragY = event.clientY - zoomY;
@@ -970,6 +1024,8 @@
 
         if (!dragging) return;
 
+        if (Math.abs(event.clientX - imageDragStartX) > 3 ||
+            Math.abs(event.clientY - imageDragStartY) > 3) imageDragMoved = true;
         zoomX = event.clientX - dragX;
         zoomY = event.clientY - dragY;
 
@@ -1099,23 +1155,39 @@
       }
     );
 
-    // Двойной щелчок для увеличения
-    imgEl.addEventListener(
-      'dblclick',
-      function(event) {
-
-        event.preventDefault();
-
-        if (zoomScale > 1) {
-          resetZoom();
-        } else {
-          setZoom(2);
-        }
+    // Один щелчок мышью: увеличение в точке нажатия, второй сбрасывает масштаб.
+    // Сенсорные жесты не изменяются.
+    imgEl.addEventListener('click', function(event) {
+      if ((event.pointerType || lastImagePointerType) !== 'mouse' || dragging) return;
+      if (imageDragMoved) { imageDragMoved = false; return; }
+      if (!modal || !modal.classList.contains('open')) return;
+      event.preventDefault();
+      if (zoomScale > 1) {
+        resetZoom();
+        return;
       }
-    );
+      var rect = imgEl.getBoundingClientRect();
+      zoomX = -(event.clientX - rect.left - rect.width / 2);
+      zoomY = -(event.clientY - rect.top - rect.height / 2);
+      setZoom(2);
+    });
 
   }
   // ==========================================
+    // Индивидуальное оформление описаний без изменения общих стилей.
+    function applyCaptionLayout(item) {
+      if (!captionEl || !descEl) return;
+      var path = item && item.basePath || '';
+      var isLetter = path.indexOf('Desk at the End of the Mezzanine(1)') !== -1;
+      var isBooks = path.indexOf('Books from Vladimir Lenin\'s Personal Collection(1)') !== -1;
+      var isClothing = path.indexOf('Dress, coat, jacket(0)') !== -1;
+      var isFamily = path.indexOf('Brothers and Sisters') !== -1 || path.indexOf('Parents') !== -1;
+      var specialLeft = isLetter || isBooks || isClothing || isFamily;
+      captionEl.classList.toggle('align-left', specialLeft || ((item && item.desc || '').length > 260));
+      descEl.style.textAlign = specialLeft ? 'left' : '';
+      descEl.style.textIndent = isLetter ? '1.5em' : '0';
+      descEl.style.whiteSpace = 'pre-line';
+    }
   // ОТОБРАЖЕНИЕ ЭКСПОНАТОВ
   // ==========================================
 
@@ -1162,6 +1234,8 @@
 
     if (descEl) {
       descEl.textContent = text || '';
+      descEl.style.textIndent = '0';
+      descEl.style.textAlign = '';
     }
 
     if (captionEl) {
@@ -1198,18 +1272,24 @@
 
     resetZoom();
 
+    // Hide previous slide information until the new image is ready.
+    if (prevBtn) prevBtn.classList.remove('visible');
+    if (nextBtn) nextBtn.classList.remove('visible');
+    if (counterEl) counterEl.classList.remove('visible');
+    if (captionEl) captionEl.classList.remove('visible');
+
     // Сразу обновляем стрелки
     if (prevBtn) {
       prevBtn.classList.toggle(
         'visible',
-        index > 0
+        false
       );
     }
 
     if (nextBtn) {
       nextBtn.classList.toggle(
         'visible',
-        index < currentGallery.length - 1
+        false
       );
     }
 
@@ -1220,7 +1300,7 @@
 
       counterEl.classList.toggle(
         'visible',
-        currentGallery.length > 1
+        false
       );
     }
 
@@ -1239,7 +1319,7 @@
     if (captionEl) {
       captionEl.classList.toggle(
         'visible',
-        Boolean(title || desc)
+        false
       );
 
       captionEl.classList.toggle(
@@ -1247,6 +1327,8 @@
         desc.length > 260
       );
     }
+
+    applyCaptionLayout(item);
 
     // Подготавливаем область фотографии
     if (imgEl) {
@@ -1258,6 +1340,19 @@
 
     if (loaderEl) {
       loaderEl.classList.add('visible');
+    }
+
+    function revealLoadedSlide() {
+      if (token !== loadToken) return;
+      if (imgEl) imgEl.style.opacity = '1';
+      if (prevBtn) prevBtn.classList.toggle('visible', currentIndex > 0);
+      if (nextBtn) nextBtn.classList.toggle('visible', currentIndex < currentGallery.length - 1);
+      if (counterEl) {
+        counterEl.textContent = (currentIndex + 1) + ' / ' + currentGallery.length;
+        counterEl.classList.toggle('visible', currentGallery.length > 1);
+      }
+      if (captionEl) captionEl.classList.toggle('visible', Boolean(title || desc));
+      if (loaderEl) loaderEl.classList.remove('visible');
     }
 
     // Поиск исходного изображения
@@ -1290,11 +1385,7 @@
 
         if (token !== loadToken) return;
 
-        imgEl.style.opacity = '1';
-
-        if (loaderEl) {
-          loaderEl.classList.remove('visible');
-        }
+        revealLoadedSlide();
       };
 
       // Обработчик ошибки изображения
@@ -1318,11 +1409,7 @@
       // Изображение уже может находиться в кэше
       if (imgEl.complete && imgEl.naturalWidth > 0) {
 
-        imgEl.style.opacity = '1';
-
-        if (loaderEl) {
-          loaderEl.classList.remove('visible');
-        }
+        revealLoadedSlide();
       }
 
     });
@@ -1749,14 +1836,14 @@
                   if (prevBtn) {
                     prevBtn.classList.toggle(
                       'visible',
-                      currentIndex > 0
+                      currentIndex > 0 && imgEl && imgEl.style.opacity === '1'
                     );
                   }
 
                   if (nextBtn) {
                     nextBtn.classList.toggle(
                       'visible',
-                      currentIndex < gallery.length - 1
+                      currentIndex < gallery.length - 1 && imgEl && imgEl.style.opacity === '1'
                     );
                   }
 
@@ -1770,7 +1857,7 @@
 
                     counterEl.classList.toggle(
                       'visible',
-                      gallery.length > 1
+                      gallery.length > 1 && imgEl && imgEl.style.opacity === '1'
                     );
                   }
 

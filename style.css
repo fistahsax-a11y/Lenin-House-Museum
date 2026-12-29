@@ -256,12 +256,12 @@ body.fullscreen-enabled.mobile #autorotateToggle {
 #sceneList {
   position: absolute;
   top: 0;
-  left: -220px;
+  left: -320px;
   padding-top: 40px;
-  width: 220px;
+  width: 320px;
   max-height: 100%;
   overflow-x: hidden;
-  overflow-y: auto;
+  overflow-y: hidden;
   margin-left: 0;
   -webkit-transition: margin-left 0.5s ease-in-out;
   transition: margin-left 0.5s ease-in-out;
@@ -269,6 +269,7 @@ body.fullscreen-enabled.mobile #autorotateToggle {
 
 .mobile #sceneList {
   padding-top: 50px;
+  overflow-y: auto;
 }
 
 #sceneList .scenes {
@@ -291,8 +292,8 @@ body.fullscreen-enabled.mobile #autorotateToggle {
   height: 100%;
 }
 
-#sceneList.enabled {
-  margin-left: 220px;
+body:not(.mobile) #sceneList.enabled {
+  margin-left: 320px;
 }
 
 #sceneList .scene {
@@ -311,12 +312,14 @@ body.fullscreen-enabled.mobile #autorotateToggle {
   padding: 0 15px;
   line-height: 30px;
   overflow: hidden;
-  text-overflow: ellipsis;
+  text-overflow: clip;
   white-space: nowrap;
 }
 
 .mobile #sceneList .scene .text {
   line-height: 40px;
+  text-align: center;
+  text-overflow: ellipsis;
 }
 
 .no-touch #sceneList .scene:hover {
@@ -675,7 +678,8 @@ body.view-control-buttons .viewControlButton {
 .exhibit-modal.text-only .exhibit-dialog { width: min(760px, 96vw); }
 .exhibit-modal.text-only .exhibit-caption { display: block; max-width: 100%; margin-top: 0; }
 .exhibit-modal.text-only .exhibit-title { text-align: center; }
-.exhibit-modal.text-only .exhibit-desc { text-align: left; line-height: 1.7; user-select: text; -webkit-user-select: text; }
+.exhibit-modal.text-only .exhibit-desc { line-height: 1.7; user-select: text; -webkit-user-select: text; }
+.exhibit-modal.text-only .exhibit-caption.align-left .exhibit-desc { text-align: left; }
 @media (max-width: 640px) {
   .exhibit-modal.text-only .exhibit-dialog { padding: 50px 14px 20px; }
 }
