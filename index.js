@@ -1098,18 +1098,21 @@
         touches = null;
       }
     );
-    // Увеличение фотографии первым щелчком мыши
-    imgEl.addEventListener(
-      'click',
-      function(event) {
-        if (event.detail > 1) return;
 
-        if (zoomScale === 1) {
+    // Двойной щелчок для увеличения
+    imgEl.addEventListener(
+      'dblclick',
+      function(event) {
+
+        event.preventDefault();
+
+        if (zoomScale > 1) {
+          resetZoom();
+        } else {
           setZoom(2);
         }
       }
     );
-
 
   }
   // ==========================================

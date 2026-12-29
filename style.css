@@ -76,18 +76,15 @@ body.multiple-scenes.mobile #titleBar {
 
 #titleBar .sceneName {
   width: 100%;
-  min-height: 40px;
-  height: auto;
-  margin: 0;
-  padding: 5px;
+  height: 100%;
   line-height: 30px;
+  padding: 5px;
   background-color: rgb(58,68,84);
   background-color: rgba(58,68,84,0.8);
-  text-align: center;
-  white-space: normal;
-  overflow-wrap: break-word;
-  overflow: visible;
-  text-overflow: clip;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
   -moz-user-select: text;
   -webkit-user-select: text;
   -ms-user-select: text;
@@ -95,9 +92,7 @@ body.multiple-scenes.mobile #titleBar {
 }
 
 .mobile #titleBar .sceneName {
-  min-height: 50px;
-  line-height: 1.35;
-  padding: 12px 5px;
+  line-height: 40px;
 }
 
 #fullscreenToggle {
@@ -303,37 +298,26 @@ body.fullscreen-enabled.mobile #autorotateToggle {
 #sceneList .scene {
   display: block;
   width: 100%;
-  height: auto;
-  min-height: 40px;
-  padding: 0;
-  border: none;
-  background: transparent;
-  color: #fff;
-  text-align: left;
-  cursor: pointer;
+  height: 30px;
 }
 
 .mobile #sceneList .scene {
-  min-height: 50px;
+  height: 40px;
 }
 
 #sceneList .scene .text {
-  display: block;
   width: 100%;
-  height: auto;
-  padding: 10px 15px;
-  line-height: 1.4;
-  overflow: visible;
-  text-overflow: clip;
-  white-space: normal;
-  overflow-wrap: break-word;
+  height: 100%;
+  padding: 0 15px;
+  line-height: 30px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .mobile #sceneList .scene .text {
-  padding: 12px 15px;
-  line-height: 1.4;
+  line-height: 40px;
 }
-
 
 .no-touch #sceneList .scene:hover {
   background-color: rgb(103,115,131);
@@ -565,20 +549,7 @@ body.view-control-buttons .viewControlButton {
   object-fit: contain; border-radius: 8px;
   box-shadow: 0 8px 28px rgba(0,0,0,.55); user-select: none;
 }
-.exhibit-loader {
-  display: none;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  padding: 12px;
-  color: rgba(255,255,255,.75);
-  font-size: 15px;
-  text-align: center;
-  white-space: nowrap;
-  z-index: 2;
-}
-
+.exhibit-loader { display: none; padding: 12px; color: rgba(255,255,255,.75); font-size: 15px; }
 .exhibit-loader.visible { display: block; }
 .exhibit-nav {
   position: static; transform: none; margin: 0; padding: 0;
